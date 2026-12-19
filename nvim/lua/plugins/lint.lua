@@ -8,7 +8,10 @@ return {
       lint.linters_by_ft = {
         markdown = { 'markdownlint' },
         css = { 'stylelint' },
-        javascript = { 'eslint' }, -- Add eslint_d for JavaScript
+        javascript = { 'eslint' },
+        javascriptreact = { 'eslint' },
+        typescript = { 'eslint' },
+        typescriptreact = { 'eslint' },
       }
 
       -- To allow other plugins to add linters to require('lint').linters_by_ft,

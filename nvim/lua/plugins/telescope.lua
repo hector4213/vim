@@ -24,7 +24,19 @@ return {
       { 'nvim-tree/nvim-web-devicons', enabled = vim.g.have_nerd_font },
     },
     config = function()
+      local previewers = require 'telescope.previewers'
+
+      local function preview_file(filepath, bufnr, opts)
+        if not Snacks.image.supports_file(filepath) then
+          return previewers.buffer_previewer_maker(filepath, bufnr, opts)
+        end
+        Snacks.image.buf.attach(bufnr, { src = filepath })
+      end
+
       require('telescope').setup {
+        defaults = {
+          buffer_previewer_maker = preview_file,
+        },
         extensions = {
           ['ui-select'] = {
             require('telescope.themes').get_dropdown(),
